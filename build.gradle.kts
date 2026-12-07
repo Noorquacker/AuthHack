@@ -1,33 +1,30 @@
 plugins {
-    id("java")
-    id("com.github.johnrengelman.shadow") version "7.1.2"
+    java
 }
 
 group = "com.nqind"
-version = "1.0"
+version = "2.0.0"
 
 repositories {
     mavenCentral()
+    maven("https://repo.papermc.io/repository/maven-public/")
 }
 
 dependencies {
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.9.0")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.9.0")
+    // Oldest API that has everything used here, so the jar loads on Velocity 3.1 and newer.
+    // Gson, Guava and SLF4J come with Velocity; nothing is shaded into the jar.
+    compileOnly("com.velocitypowered:velocity-api:3.1.1")
 }
 
-tasks.getByName<Test>("test") {
-    useJUnitPlatform()
+tasks.withType<JavaCompile> {
+    options.release = 17
+    options.encoding = "UTF-8"
 }
 
-repositories {
-    maven {
-        name = "papermc"
-        url = uri("https://repo.papermc.io/repository/maven-public/")
+tasks.processResources {
+    val version = project.version
+    inputs.property("version", version)
+    filesMatching("velocity-plugin.json") {
+        expand("version" to version)
     }
-}
-
-dependencies {
-    compileOnly("com.velocitypowered:velocity-api:3.1.2-SNAPSHOT")
-    annotationProcessor("com.velocitypowered:velocity-api:3.1.2-SNAPSHOT")
-    implementation("org.json:json:20220924")
 }

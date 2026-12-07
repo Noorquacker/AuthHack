@@ -1,8 +1,8 @@
 {
   "id": "authhack",
   "name": "AuthHack",
-  "version": "1.0.0",
-  "description": "Experimental authentication redirection plugin for Velocity",
+  "version": "${version}",
+  "description": "Lets players who logged in on the AuthHack website join without a Mojang session",
   "authors": [
     "Noorquacker"
   ],

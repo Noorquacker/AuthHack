@@ -60,6 +60,8 @@ public class AuthMainHook {
     public AuthMainHook(Logger logger, @DataDirectory Path dataDirectory) {
         this.logger = logger;
         this.dataDirectory = dataDirectory;
+
+        logger.info("h");
     }
 
     @Subscribe

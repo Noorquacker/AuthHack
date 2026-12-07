@@ -8,7 +8,7 @@ skipped and the player gets the UUID the backend has on file; otherwise the norm
 ## Prerequisites
 
 - [Velocity](https://papermc.io/software/velocity) 3.1 or newer (tested on 3.4.0 and 4.3.1)
-- The [AuthHack backend](https://git.nqind.com/Noorquacker/authhack-backend), which handles the
+- The [AuthHack backend](https://github.com/Noorquacker/authhack-backend), which handles the
   Nextcloud OAuth2 login and answers the plugin's checks
 
 ## Configuration
